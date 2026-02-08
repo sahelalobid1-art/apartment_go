@@ -28,10 +28,7 @@ class ApartmentsCubit extends Cubit<ApartmentsState> {
 
   static ApartmentsCubit get(context) => BlocProvider.of(context);
 
-  /// 1. جلب قائمة الشقق (للمستأجر)
-  /// يستقبل فلاتر اختيارية (مدينة، سعر...)
   Future<void> getApartments({FilterApartmentsParams? params}) async {
-    // إذا لم تمرر فلاتر، نرسل فلاتر فارغة لجلب الكل
     final filterParams = params ?? const FilterApartmentsParams();
     
     emit(state.copyWith(apartmentsState: ApartmentsRequestState.loading));
@@ -50,7 +47,6 @@ class ApartmentsCubit extends Cubit<ApartmentsState> {
     );
   }
 
-  /// 2. جلب تفاصيل شقة واحدة
   Future<void> getApartmentDetails(int id) async {
     emit(state.copyWith(apartmentDetailsState: ApartmentsRequestState.loading));
 
@@ -68,9 +64,6 @@ class ApartmentsCubit extends Cubit<ApartmentsState> {
     );
   }
 
-  // === وظائف المالك (Owner Functions) ===
-
-  /// 3. جلب شققي
   Future<void> getMyApartments() async {
     emit(state.copyWith(myApartmentsState: ApartmentsRequestState.loading));
 
@@ -88,7 +81,6 @@ class ApartmentsCubit extends Cubit<ApartmentsState> {
     );
   }
 
-  /// 4. إنشاء شقة جديدة
   Future<void> createApartment(CreateApartmentParams params) async {
     emit(state.copyWith(isOperationLoading: true, isOperationSuccess: false));
 
@@ -101,20 +93,18 @@ class ApartmentsCubit extends Cubit<ApartmentsState> {
         operationMessage: failure.errMessage,
       )),
       (apartment) {
-        // نقوم بتحديث قائمة "شققي" محلياً بإضافة الشقة الجديدة
         final updatedList = List.of(state.myApartments)..add(apartment);
         
         emit(state.copyWith(
           isOperationLoading: false,
           isOperationSuccess: true,
-          myApartments: updatedList, // تحديث القائمة فوراً
+          myApartments: updatedList,
           operationMessage: "تم إضافة الشقة بنجاح",
         ));
       },
     );
   }
 
-  /// 5. حذف شقة
   Future<void> deleteApartment(int id) async {
     emit(state.copyWith(isOperationLoading: true, isOperationSuccess: false));
 
@@ -127,7 +117,6 @@ class ApartmentsCubit extends Cubit<ApartmentsState> {
         operationMessage: failure.errMessage,
       )),
       (_) {
-        // حذف الشقة من القائمة المحلية فوراً
         final updatedList = List.of(state.myApartments)..removeWhere((element) => element.id == id);
         
         emit(state.copyWith(

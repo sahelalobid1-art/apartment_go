@@ -3,8 +3,8 @@ import 'package:equatable/equatable.dart';
 class BannerEntity extends Equatable {
   final int id;
   final String imageUrl;
-  final String? title; // عنوان توضيحي (اختياري)
-  final String? actionUrl; // رابط أو ID لتوجيه المستخدم عند الضغط (اختياري)
+  final String? title; 
+  final String? actionUrl; 
 
   const BannerEntity({
     required this.id,

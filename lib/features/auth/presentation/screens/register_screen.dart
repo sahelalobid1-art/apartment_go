@@ -29,7 +29,6 @@ class RegisterScreen extends StatelessWidget {
           appBar: AppBar(
             title: Text(context.tr('register')),
             centerTitle: true,
-            // لا يوجد actions هنا (لأنها حصرية للـ Login)
           ),
           body: SingleChildScrollView(
             padding: const EdgeInsets.all(20.0),
@@ -70,14 +69,13 @@ class RegisterScreen extends StatelessWidget {
                   ]),
                   const SizedBox(height: 20),
 
-                  // حقل الهاتف مع العلم + إجبار LTR
                   Directionality(
                     textDirection: TextDirection.ltr,
                     child: CustomTextField(
                       controller: cubit.phoneController,
                       label: context.tr('phone_number'),
-                      isPhone: true, // يظهر العلم
-                      type: TextInputType.phone, // لوحة أرقام
+                      isPhone: true, 
+                      type: TextInputType.phone,
                       validator: (v) => v!.isEmpty ? context.tr('required_field') : null,
                     ),
                   ),

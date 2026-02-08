@@ -13,7 +13,7 @@ class UserModel extends UserEntity {
   });
 
   factory UserModel.fromJson(Map<String, dynamic> json) {
-    // في استجابات المصادقة (Auth)، غالباً ما تكون بيانات المستخدم داخل مفتاح "user"
+    
     final userData = json[ApiKeys.user] ?? json;
 
     return UserModel(

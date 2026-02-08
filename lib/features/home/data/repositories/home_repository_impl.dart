@@ -26,7 +26,6 @@ class HomeRepositoryImpl implements HomeRepository {
     if (await networkInfo.isConnected) {
       try {
         final remoteBanners = await remoteDataSource.getBanners();
-        // حفظ البيانات في الكاش للاستخدام لاحقاً
         await localDataSource.cacheBanners(remoteBanners);
         return Right(remoteBanners);
       } on ServerException catch (e) {

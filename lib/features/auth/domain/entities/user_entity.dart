@@ -2,8 +2,7 @@ import 'package:equatable/equatable.dart';
 
 class UserEntity extends Equatable {
   final String token;
-  // جعلت هذه الحقول اختيارية (Nullable) لأنه في بعض الأحيان
-  // قد يعيد الـ Login التوكن فقط، ونحتاج لجلب البروفايل في طلب منفصل
+
   final int? id;
   final String? firstName;
   final String? lastName;

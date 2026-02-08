@@ -6,14 +6,14 @@ abstract class ApiConsumer {
 
   Future<dynamic> post(
     String path, {
-    Map<String, dynamic>? body,
+    dynamic body,
     Map<String, dynamic>? queryParameters,
     bool isFormData = false,
   });
 
   Future<dynamic> put(
     String path, {
-    Map<String, dynamic>? body,
+    dynamic body,
     Map<String, dynamic>? queryParameters,
     bool isFormData = false,
   });

@@ -34,7 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
         } else if (state is LoginSuccess) {
            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.tr('welcome_back')), backgroundColor: Colors.green));
            
-           // === التعديل هنا: الانتقال للرئيسية وحذف كل الشاشات السابقة ===
            Navigator.pushAndRemoveUntil(
              context,
              MaterialPageRoute(builder: (_) => const MainScreen()),
@@ -50,12 +49,8 @@ class _LoginScreenState extends State<LoginScreen> {
       builder: (context, state) {
          final cubit = UserCubit.get(context);
          final globalCubit = GlobalCubit.get(context);
-         // ... (باقي كود الواجهة كما هو دون تغيير) ...
-         // سأعيد كتابة الجزء المهم فقط اختصاراً للمساحة، لكن تأكد من نسخ باقي الـ UI من الملف السابق
          return Scaffold(
-          // ... (App Bar and Body from previous file)
           appBar: AppBar(
-             // ...
              actions: [
                _buildAppBarAction(
                  context,
@@ -80,7 +75,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ... (الشعار والنصوص)
                      Center(
                       child: Column(
                         children: [

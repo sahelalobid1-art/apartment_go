@@ -18,7 +18,6 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
   @override
   Future<List<BannerModel>> getBanners() async {
     final response = await apiConsumer.get(EndPoints.banners);
-    // مع استخدام API Resources، البيانات تأتي داخل 'data' دائماً
     final List data = response['data']; 
 
     return List<BannerModel>.from(

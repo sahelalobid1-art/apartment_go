@@ -3,13 +3,13 @@ import '../../../../core/style/app_colors.dart';
 
 class CustomButton extends StatelessWidget {
   final String text;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed; // تغيير إلى nullable
   final bool isLoading;
 
   const CustomButton({
     super.key,
     required this.text,
-    required this.onPressed,
+    required this.onPressed, // لا يزال required لكن nullable
     this.isLoading = false,
   });
 
@@ -19,7 +19,7 @@ class CustomButton extends StatelessWidget {
       width: double.infinity,
       height: 50,
       child: ElevatedButton(
-        onPressed: isLoading ? null : onPressed,
+        onPressed: isLoading ? null : onPressed, // التعامل مع null
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           shape: RoundedRectangleBorder(

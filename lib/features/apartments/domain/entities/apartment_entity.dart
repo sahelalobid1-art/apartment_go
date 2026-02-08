@@ -7,20 +7,17 @@ class ApartmentEntity extends Equatable {
   final String title;
   final String description;
   final double pricePerNight;
-  final String location; // دمج المحافظة والمدينة للعرض السريع (مثلاً: Damascus, Mezzeh)
-  final String address; // العنوان التفصيلي
+  final String location;
+  final String address;
   
-  // المواصفات
   final int bedrooms;
   final int bathrooms;
   final double area;
   final int maxGuests;
   
-  // القوائم
-  final List<String> images; // قائمة روابط الصور
-  final List<AmenityEntity> amenities; // قائمة المرافق
+  final List<String> images;
+  final List<AmenityEntity> amenities;
   
-  // بيانات إضافية
   final OwnerEntity? owner;
   final double rating;
   final bool isFavorite;

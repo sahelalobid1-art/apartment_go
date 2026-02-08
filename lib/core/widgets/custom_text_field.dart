@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import '../../../../core/style/app_colors.dart';
-import 'syrian_revolution_flag.dart'; // تأكد من وجود ملف العلم في نفس المجلد
+import 'syrian_revolution_flag.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String label;
   final IconData? prefixIcon;
-  final bool isPhone; // لتحديد هل نعرض العلم أم لا
+  final bool isPhone;
   final TextInputType type;
   final String? Function(String?)? validator;
   final bool isPassword;
   final Widget? suffixIcon;
   final VoidCallback? onTap;
+  final int? maxLines; // إضافة maxLines
 
   const CustomTextField({
     super.key,
@@ -24,21 +25,21 @@ class CustomTextField extends StatelessWidget {
     this.isPassword = false,
     this.suffixIcon,
     this.onTap,
+    this.maxLines = 1, // قيمة افتراضية
   });
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
       controller: controller,
-      // إذا كان هاتف نجبره أن يكون لوحة أرقام
       keyboardType: isPhone ? TextInputType.phone : type,
       obscureText: isPassword,
       validator: validator,
       onTap: onTap,
       style: Theme.of(context).textTheme.bodyMedium,
+      maxLines: maxLines, // استخدام maxLines
       decoration: InputDecoration(
         labelText: label,
-        // المنطق: إذا كان هاتف نضع العلم، وإلا نضع الأيقونة الممررة
         prefixIcon: isPhone 
             ? const Padding(
                 padding: EdgeInsets.all(12.0),

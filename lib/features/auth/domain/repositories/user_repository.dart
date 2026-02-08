@@ -12,7 +12,6 @@ abstract class UserRepository {
     required LoginParams params,
   });
 
-  // === الدالة الجديدة ===
   Future<Either<Failure, UserEntity>> register({
     required RegisterParams params,
   });

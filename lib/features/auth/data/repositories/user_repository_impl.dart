@@ -48,8 +48,7 @@ class UserRepositoryImpl implements UserRepository {
     });
   }
 
-  /// دالة خاصة (Helper Method) لتقليل تكرار الكود في عمليتي Login و Register
-  /// بما أن العمليتين تقومان بنفس الخطوات: (تحقق نت -> طلب API -> حفظ توكن -> إرجاع نتيجة)
+
   Future<Either<Failure, UserEntity>> _authenticate(
     Future<UserEntity> Function() authRequest,
   ) async {
@@ -57,15 +56,14 @@ class UserRepositoryImpl implements UserRepository {
       try {
         final remoteUser = await authRequest();
         
-        // حفظ التوكن فقط (حسب اختيارك للخيار الأول)
+
         await localDataSource.cacheUserAccessToken(remoteUser.token);
         
         return Right(remoteUser);
       } on ServerException catch (e) {
         return Left(ServerFailure(errMessage: e.errorModel.errorMessage));
       } on CacheException catch (e) {
-        // فشل في الحفظ المحلي (نعتبر العملية ناجحة للمستخدم ولكن نعلمه بوجود مشكلة تقنية بسيطة
-        // أو يمكن اعتبارها فشلاً كاملاً حسب سياسة التطبيق. هنا سأعيد الفشل.)
+
         return Left(CacheFailure(errMessage: e.errorMessage));
       }
     } else {

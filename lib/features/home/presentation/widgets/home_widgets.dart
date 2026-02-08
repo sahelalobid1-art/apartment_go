@@ -5,7 +5,6 @@ import '../../domain/entities/banner_entity.dart';
 import '../../domain/entities/governorate_entity.dart';
 import '../../../../core/domain/entities/amenity_entity.dart';
 
-// === دالة مساعدة لتحويل نصوص الباك أند إلى أيقونات Flutter ===
 IconData getAmenityIcon(String? iconName) {
   if (iconName == null) return Icons.check_circle_outline;
   
@@ -84,7 +83,6 @@ class BannerCard extends StatelessWidget {
         ),
         padding: const EdgeInsets.all(15),
         alignment: Alignment.bottomLeft,
-        // هنا يمكنك أيضاً محاولة ترجمة عنوان البنر إذا كان ثابتاً
         child: banner.title != null
             ? Text(
                 banner.title!,
@@ -125,8 +123,6 @@ class GovernorateCard extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          // === التعديل هنا: محاولة الترجمة ===
-          // إذا كان اسم المحافظة هو "Damascus" سيحاول البحث عنه في ملف الترجمة
           Text(
             context.tr(governorate.name) ?? governorate.name,
             style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
@@ -164,7 +160,6 @@ class AmenityChip extends StatelessWidget {
             color: AppColors.primary,
           ),
           const SizedBox(width: 8),
-          // === التعديل هنا: محاولة الترجمة ===
           Text(
             context.tr(amenity.name) ?? amenity.name,
             style: const TextStyle(fontWeight: FontWeight.w500),

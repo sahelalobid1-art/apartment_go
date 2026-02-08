@@ -18,13 +18,10 @@ class HomeCubit extends Cubit<HomeState> {
 
   static HomeCubit get(context) => BlocProvider.of(context);
 
-  /// دالة لتغيير التبويب في BottomNavigationBar
   void changeBottomNavIndex(int index) {
     emit(state.copyWith(bottomNavIndex: index));
   }
 
-  /// دالة استدعاء البيانات عند فتح التطبيق
-  /// قمنا بتعديلها لتستقبل كود اللغة لجلب الموقع بشكل صحيح
   void initHomeData(String langCode) {
     getBanners();
     getGovernorates();
@@ -32,7 +29,6 @@ class HomeCubit extends Cubit<HomeState> {
     getUserLocation(langCode);
   }
 
-  /// === (جديد) جلب موقع المستخدم ===
   Future<void> getUserLocation(String langCode) async {
     emit(state.copyWith(addressState: RequestState.loading));
     try {
@@ -44,7 +40,6 @@ class HomeCubit extends Cubit<HomeState> {
           addressState: RequestState.loaded,
         ));
       } else {
-        // عنوان افتراضي في حال الفشل أو عدم السماح بالصلاحيات
         emit(state.copyWith(
           currentAddress: langCode == 'ar' ? "دمشق، سوريا" : "Damascus, Syria",
           addressState: RequestState.error,

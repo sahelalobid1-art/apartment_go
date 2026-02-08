@@ -4,23 +4,19 @@ import '../../domain/entities/apartment_entity.dart';
 enum ApartmentsRequestState { loading, loaded, error, empty }
 
 class ApartmentsState extends Equatable {
-  // 1. قائمة الشقق العامة (للمستأجر)
   final List<ApartmentEntity> apartments;
   final ApartmentsRequestState apartmentsState;
   final String apartmentsMessage;
 
-  // 2. تفاصيل شقة محددة (عند الدخول لصفحة التفاصيل)
   final ApartmentEntity? selectedApartment;
   final ApartmentsRequestState apartmentDetailsState;
   final String apartmentDetailsMessage;
 
-  // 3. شقق المالك (My Apartments)
   final List<ApartmentEntity> myApartments;
   final ApartmentsRequestState myApartmentsState;
   final String myApartmentsMessage;
 
-  // 4. حالة عمليات التعديل/الإضافة/الحذف (للمالك)
-  final bool isOperationLoading; // مثل إضافة شقة
+  final bool isOperationLoading; 
   final bool isOperationSuccess;
   final String operationMessage;
 

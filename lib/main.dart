@@ -13,13 +13,10 @@ import 'features/splash/splash_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // 1. تهيئة الكاش
   await CacheHelper.init();
   
-  // 2. تهيئة فايربيز
   await Firebase.initializeApp();
 
-  // 3. تهيئة الحقن
   await di.init();
 
   runApp(const MyApp());
@@ -35,8 +32,6 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) => GlobalCubit()..initApp(),
         ),
-        // UserCubit مسجل كـ Factory، لذا نستدعيه عند الحاجة،
-        // ولكن يمكن وضعه هنا إذا أردت استخدامه على مستوى التطبيق (مثلاً للبروفايل لاحقاً)
         BlocProvider(
           create: (context) => di.sl<UserCubit>(),
         ),
@@ -72,9 +67,9 @@ class MyApp extends StatelessWidget {
                   return deviceLocale;
                 }
               }
-              return supportedLocales.last; // Default to Arabic
+              return supportedLocales.last;
             },
-            home: const SplashScreen(), // البداية دائماً من السبلاش
+            home: const SplashScreen(), 
           );
         },
       ),

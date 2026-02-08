@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:equatable/equatable.dart';
 
-/// 1. باراميترات الفلترة والبحث
 class FilterApartmentsParams extends Equatable {
   final String? search; // للبحث بالاسم
   final String? governorate; // المحافظة
@@ -19,7 +18,6 @@ class FilterApartmentsParams extends Equatable {
     this.minBedrooms,
   });
 
-  // تحويل البيانات إلى Map لإرسالها كـ Query Parameters لاحقاً
   Map<String, dynamic> toMap() {
     final Map<String, dynamic> data = {};
     if (search != null) data['search'] = search;
@@ -35,9 +33,8 @@ class FilterApartmentsParams extends Equatable {
   List<Object?> get props => [search, governorate, city, minPrice, maxPrice, minBedrooms];
 }
 
-/// 2. باراميترات إنشاء/تعديل شقة (للمالك)
 class CreateApartmentParams extends Equatable {
-  final int? id; // يستخدم فقط عند التعديل (Update)
+  final int? id; 
   final String title;
   final String description;
   final String governorate;
@@ -48,8 +45,8 @@ class CreateApartmentParams extends Equatable {
   final int bathrooms;
   final double area;
   final int maxGuests;
-  final List<String> amenities; // نرسل أسماء أو IDs المرافق
-  final List<File> newImages; // الصور الجديدة المراد رفعها
+  final List<String> amenities;
+  final List<File> newImages;
 
   const CreateApartmentParams({
     this.id,

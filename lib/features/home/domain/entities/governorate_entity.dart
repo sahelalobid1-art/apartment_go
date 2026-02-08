@@ -3,7 +3,7 @@ import 'package:equatable/equatable.dart';
 class GovernorateEntity extends Equatable {
   final int id;
   final String name;
-  final String? imageUrl; // صورة رمزية للمحافظة (مثل قلعة حلب، الأمويين..)
+  final String? imageUrl;
 
   const GovernorateEntity({
     required this.id,

@@ -16,7 +16,7 @@ class ApartmentsScreen extends StatelessWidget {
       create: (context) => di.sl<ApartmentsCubit>()..getApartments(),
       child: Scaffold(
         appBar: AppBar(
-          title: Text(context.tr('explore_apartments')), // استخدام الترجمة الموحدة
+          title: Text(context.tr('explore_apartments')),
           actions: [
             IconButton(onPressed: () {}, icon: const Icon(Icons.filter_list_alt)),
           ],

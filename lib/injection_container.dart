@@ -38,44 +38,53 @@ import 'features/apartments/domain/usecases/get_my_apartments_usecase.dart';
 import 'features/apartments/domain/usecases/update_apartment_usecase.dart';
 import 'features/apartments/presentation/cubit/apartments_cubit.dart';
 
+// Owner Apartments Imports
+import 'features/owner_apartments/data/datasources/owner_apartments_remote_data_source.dart';
+import 'features/owner_apartments/data/repositories/owner_apartments_repository_impl.dart';
+import 'features/owner_apartments/domain/repositories/owner_apartments_repository.dart';
+import 'features/owner_apartments/domain/usecases/create_apartment_usecase.dart' as owner;
+import 'features/owner_apartments/domain/usecases/delete_apartment_usecase.dart' as owner;
+import 'features/owner_apartments/domain/usecases/get_my_apartments_usecase.dart' as owner;
+import 'features/owner_apartments/domain/usecases/update_apartment_usecase.dart' as owner;
+import 'features/owner_apartments/presentation/cubit/owner_apartments_cubit.dart';
+
+// Profile Imports (NEW)
+import 'features/profile/data/datasources/profile_remote_data_source.dart';
+import 'features/profile/data/repositories/profile_repository_impl.dart';
+import 'features/profile/domain/repositories/profile_repository.dart';
+import 'features/profile/domain/usecases/get_profile_usecase.dart';
+import 'features/profile/domain/usecases/update_profile_usecase.dart';
+import 'features/profile/presentation/cubit/profile_cubit.dart';
+
 final sl = GetIt.instance;
 
 Future<void> init() async {
   // ! Features - Auth
-  // Cubit
   sl.registerFactory(() => UserCubit(loginUseCase: sl(), registerUseCase: sl()));
-  // Use Cases
   sl.registerLazySingleton(() => LoginUseCase(repository: sl()));
   sl.registerLazySingleton(() => RegisterUseCase(repository: sl()));
-  // Repository
   sl.registerLazySingleton<UserRepository>(() => UserRepositoryImpl(networkInfo: sl(), remoteDataSource: sl(), localDataSource: sl()));
-  // Data Sources
   sl.registerLazySingleton<UserRemoteDataSource>(() => UserRemoteDataSourceImpl(apiConsumer: sl()));
   sl.registerLazySingleton<UserLocalDataSource>(() => UserLocalDataSourceImpl());
 
-  // ! Features - Home (Mocked Data Support)
-  // Cubit
+  // ! Features - Home
   sl.registerFactory(() => HomeCubit(
         getBannersUseCase: sl(),
         getGovernoratesUseCase: sl(),
         getAmenitiesUseCase: sl(),
       ));
-  // Use Cases
   sl.registerLazySingleton(() => GetBannersUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetGovernoratesUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetAmenitiesUseCase(repository: sl()));
-  // Repository
   sl.registerLazySingleton<HomeRepository>(() => HomeRepositoryImpl(
         remoteDataSource: sl(),
         localDataSource: sl(),
         networkInfo: sl(),
       ));
-  // Data Sources
   sl.registerLazySingleton<HomeRemoteDataSource>(() => HomeRemoteDataSourceImpl(apiConsumer: sl()));
   sl.registerLazySingleton<HomeLocalDataSource>(() => HomeLocalDataSourceImpl());
 
   // ! Features - Apartments
-  // Cubit
   sl.registerFactory(() => ApartmentsCubit(
         getApartmentsUseCase: sl(),
         getApartmentDetailsUseCase: sl(),
@@ -84,21 +93,47 @@ Future<void> init() async {
         updateApartmentUseCase: sl(),
         deleteApartmentUseCase: sl(),
       ));
-  // Use Cases
   sl.registerLazySingleton(() => GetApartmentsUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetApartmentDetailsUseCase(repository: sl()));
   sl.registerLazySingleton(() => GetMyApartmentsUseCase(repository: sl()));
   sl.registerLazySingleton(() => CreateApartmentUseCase(repository: sl()));
   sl.registerLazySingleton(() => UpdateApartmentUseCase(repository: sl()));
   sl.registerLazySingleton(() => DeleteApartmentUseCase(repository: sl()));
-  // Repository
   sl.registerLazySingleton<ApartmentsRepository>(() => ApartmentsRepositoryImpl(
         remoteDataSource: sl(),
         networkInfo: sl(),
       ));
-  // Data Sources
   sl.registerLazySingleton<ApartmentsRemoteDataSource>(() => ApartmentsRemoteDataSourceImpl(apiConsumer: sl()));
 
+  // ! Features - Owner Apartments
+  sl.registerFactory(() => OwnerApartmentsCubit(
+        getMyApartmentsUseCase: sl(),
+        createApartmentUseCase: sl(),
+        updateApartmentUseCase: sl(),
+        deleteApartmentUseCase: sl(),
+      ));
+  sl.registerLazySingleton(() => owner.GetMyApartmentsUseCase(repository: sl()));
+  sl.registerLazySingleton(() => owner.CreateApartmentUseCase(repository: sl()));
+  sl.registerLazySingleton(() => owner.UpdateApartmentUseCase(repository: sl()));
+  sl.registerLazySingleton(() => owner.DeleteApartmentUseCase(repository: sl()));
+  sl.registerLazySingleton<OwnerApartmentsRepository>(() => OwnerApartmentsRepositoryImpl(
+        remoteDataSource: sl(),
+        networkInfo: sl(),
+      ));
+  sl.registerLazySingleton<OwnerApartmentsRemoteDataSource>(() => OwnerApartmentsRemoteDataSourceImpl(apiConsumer: sl()));
+
+  // ! Features - Profile (NEW)
+  sl.registerFactory(() => ProfileCubit(
+        getProfileUseCase: sl(),
+        updateProfileUseCase: sl(),
+      ));
+  sl.registerLazySingleton(() => GetProfileUseCase(repository: sl()));
+  sl.registerLazySingleton(() => UpdateProfileUseCase(repository: sl()));
+  sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(
+        remoteDataSource: sl(),
+        networkInfo: sl(),
+      ));
+  sl.registerLazySingleton<ProfileRemoteDataSource>(() => ProfileRemoteDataSourceImpl(apiConsumer: sl()));
 
   // ! Core
   sl.registerLazySingleton<NetworkInfo>(() => NetworkInfoImpl(sl()));

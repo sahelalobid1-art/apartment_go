@@ -11,7 +11,6 @@ class GovernorateModel extends GovernorateEntity {
     return GovernorateModel(
       id: json['id'],
       name: json['name'],
-      // الباك أند الجديد يرسل 'image_url' كرابط كامل
       imageUrl: json['image_url'] ?? json['image'],
     );
   }

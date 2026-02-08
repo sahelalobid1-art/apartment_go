@@ -1,11 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:apartment_go/core/localization/app_localizations.dart';
+import '../../../../core/database/cache/cache_helper.dart';
 import '../../../../core/style/app_colors.dart';
 import '../../../../core/widgets/custom_text_field.dart';
+import '../../../owner_apartments/presentation/screens/my_apartments_screen.dart';
+import '../../../owner_apartments/presentation/cubit/owner_apartments_cubit.dart';
+import '../../../../injection_container.dart' as di;
 import '../cubit/home_cubit.dart';
 import '../cubit/home_state.dart';
-import '../widgets/home_widgets.dart'; // افترض وجود الودجات الأخرى هنا
+import '../widgets/home_widgets.dart';
 import '../../../apartments/presentation/cubit/apartments_cubit.dart';
 import '../../../apartments/presentation/cubit/apartments_state.dart';
 import '../../../apartments/presentation/widgets/apartment_card.dart';
@@ -22,13 +26,16 @@ class _HomePageState extends State<HomePage> {
   @override
   void initState() {
     super.initState();
-    // نقوم بجلب البيانات عند بناء الصفحة لأول مرة
-    // ملاحظة: يفضل استدعاء هذا في الـ main/injection إذا أردت تحميلها مرة واحدة، ولكن هنا جيد للـ TabBar
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final langCode = Localizations.localeOf(context).languageCode;
       HomeCubit.get(context).initHomeData(langCode);
       ApartmentsCubit.get(context).getApartments();
     });
+  }
+
+  bool get isOwner {
+    final userType = CacheHelper.getData(key: 'user_type');
+    return userType == 'owner';
   }
 
   @override
@@ -47,10 +54,8 @@ class _HomePageState extends State<HomePage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // 1. Header & Search
                 _buildHeader(context),
                 
-                // 2. Banners
                 BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) => previous.bannersState != current.bannersState,
                   builder: (context, state) {
@@ -72,8 +77,7 @@ class _HomePageState extends State<HomePage> {
                 ),
                 const SizedBox(height: 20),
                 
-                // 3. Governorates
-                SectionHeader(title: context.tr('explore_cities')), // استخدام الترجمة
+                SectionHeader(title: context.tr('explore_cities')),
                 
                 BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) => previous.governoratesState != current.governoratesState,
@@ -95,7 +99,6 @@ class _HomePageState extends State<HomePage> {
                   },
                 ),
                 
-                // 4. Amenities
                 const SizedBox(height: 10),
                 BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) => previous.amenitiesState != current.amenitiesState,
@@ -114,12 +117,9 @@ class _HomePageState extends State<HomePage> {
                 ),
                 const SizedBox(height: 20),
                 
-                // 5. Featured Apartments
                 SectionHeader(
                   title: context.tr('recommended'),
-                  onSeeAll: () {
-                    // Navigate to All Apartments
-                  },
+                  onSeeAll: () {},
                 ),
                 BlocBuilder<ApartmentsCubit, ApartmentsState>(
                   buildWhen: (previous, current) => previous.apartmentsState != current.apartmentsState,
@@ -159,6 +159,30 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
+      floatingActionButton: isOwner
+          ? FloatingActionButton.extended(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => MultiBlocProvider(
+                      providers: [
+                        BlocProvider.value(value: HomeCubit.get(context)),
+                        BlocProvider(create: (_) => di.sl<OwnerApartmentsCubit>()),
+                      ],
+                      child: const MyApartmentsScreen(),
+                    ),
+                  ),
+                );
+              },
+              backgroundColor: AppColors.primary,
+              icon: const Icon(Icons.apartment, color: Colors.white),
+              label: Text(
+                context.tr('my_apartments'),
+                style: const TextStyle(color: Colors.white),
+              ),
+            )
+          : null,
     );
   }
 
@@ -170,7 +194,6 @@ class _HomePageState extends State<HomePage> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              // 1. Location Info (Dynamic)
               Expanded(
                 child: BlocBuilder<HomeCubit, HomeState>(
                   buildWhen: (previous, current) => 
@@ -185,7 +208,6 @@ class _HomePageState extends State<HomePage> {
                           children: [
                             const Icon(Icons.location_on, color: AppColors.primary, size: 20),
                             const SizedBox(width: 5),
-                            // التعامل مع حالة التحميل والعنوان
                             Expanded(
                               child: state.addressState == RequestState.loading
                                   ? const Text("Locating...", style: TextStyle(fontSize: 14, color: Colors.grey))
@@ -203,7 +225,6 @@ class _HomePageState extends State<HomePage> {
                   },
                 ),
               ),
-              // 2. Notification Icon
               Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor, 
@@ -225,7 +246,7 @@ class _HomePageState extends State<HomePage> {
               Expanded(
                 child: CustomTextField(
                   controller: TextEditingController(),
-                  label: context.tr('search_hint'), // التأكد من الترجمة
+                  label: context.tr('search_hint'),
                   prefixIcon: Icons.search,
                 ),
               ),

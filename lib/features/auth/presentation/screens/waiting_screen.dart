@@ -18,9 +18,8 @@ class WaitingApprovalScreen extends StatelessWidget {
             const Icon(Icons.hourglass_top_rounded, size: 100, color: AppColors.secondary),
             const SizedBox(height: 30),
             
-            // استخدام الترجمة للعنوان
             Text(
-              context.tr('account_pending'), // "الحساب بانتظار الموافقة"
+              context.tr('account_pending'),
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 color: AppColors.primary,
                 fontWeight: FontWeight.bold,
@@ -30,7 +29,6 @@ class WaitingApprovalScreen extends StatelessWidget {
             
             const SizedBox(height: 15),
             
-            // استخدام الترجمة للوصف
             Text(
               context.tr('pending_desc'),
               style: Theme.of(context).textTheme.bodyLarge?.copyWith(
@@ -58,7 +56,6 @@ class WaitingApprovalScreen extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              // استخدام الترجمة للزر
               child: Text(
                 context.tr('back_to_login'),
                 style: const TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold),

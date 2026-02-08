@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:apartment_go/core/localization/app_localizations.dart'; // تأكد من استيراد ملف الترجمة
+import 'package:apartment_go/core/localization/app_localizations.dart';
 import '../../../../core/style/app_colors.dart';
 import '../../domain/entities/apartment_entity.dart';
 import '../screens/apartment_details_screen.dart';
@@ -34,7 +34,7 @@ class ApartmentCard extends StatelessWidget {
           ],
         ),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start, // هذا يضمن المحاذاة يمين في العربية ويسار في الإنجليزية
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // 1. صورة الشقة
             Stack(
@@ -78,7 +78,6 @@ class ApartmentCard extends StatelessWidget {
                       color: AppColors.primary.withOpacity(0.9),
                       borderRadius: BorderRadius.circular(8),
                     ),
-                    // تم تعريب كلمة night والعملة
                     child: Text(
                       "\$${apartment.pricePerNight.toStringAsFixed(0)} / ${context.tr('night')}",
                       style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
@@ -88,7 +87,6 @@ class ApartmentCard extends StatelessWidget {
               ],
             ),
 
-            // 2. التفاصيل النصية
             Padding(
               padding: const EdgeInsets.all(15.0),
               child: Column(
@@ -130,7 +128,6 @@ class ApartmentCard extends StatelessWidget {
                   ),
                   const SizedBox(height: 10),
                   
-                  // المميزات المختصرة (تم تعريب النصوص هنا)
                   Row(
                     children: [
                       _buildInfoBadge(context, Icons.bed_outlined, "${apartment.bedrooms} ${context.tr('beds')}"),
@@ -149,7 +146,6 @@ class ApartmentCard extends StatelessWidget {
     );
   }
 
-  // تم تمرير Context هنا للترجمة إن لزم الأمر مستقبلاً
   Widget _buildInfoBadge(BuildContext context, IconData icon, String text) {
     return Row(
       children: [

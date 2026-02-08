@@ -24,13 +24,12 @@ class ApartmentsRemoteDataSourceImpl implements ApartmentsRemoteDataSource {
     try {
       print("🚀 Start fetching apartments...");
       final response = await apiConsumer.get(
-        EndPoints.apartments, // تأكد أنها "/apartments"
+        EndPoints.apartments,
         queryParameters: params.toMap(),
       );
 
       print("✅ API Response received. Raw data type: ${response.runtimeType}");
       
-      // التعامل مع هيكلية Laravel Resource (data wrapper)
       List data;
       if (response is Map<String, dynamic> && response.containsKey('data')) {
         data = response['data'];
@@ -46,10 +45,9 @@ class ApartmentsRemoteDataSourceImpl implements ApartmentsRemoteDataSource {
         try {
           return ApartmentModel.fromJson(e);
         } catch (error, stackTrace) {
-          print("❌ Error parsing apartment ID: ${e['id']}");
-          print("❌ Error Details: $error");
-          print("❌ StackTrace: $stackTrace");
-          // إعادة عنصر فارغ أو رمي الخطأ (سنرميه لنكتشفه)
+          print("Error parsing apartment ID: ${e['id']}");
+          print("Error Details: $error");
+          print("StackTrace: $stackTrace");
           rethrow;
         }
       }));
@@ -62,12 +60,10 @@ class ApartmentsRemoteDataSourceImpl implements ApartmentsRemoteDataSource {
     }
   }
 
-  // ... (باقي الدوال كما هي، لا تغيير عليها حالياً)
   @override
   Future<ApartmentModel> getApartmentDetails(int id) async {
     final path = "${EndPoints.apartments}/$id";
     final response = await apiConsumer.get(path);
-    // دعم الـ Resource wrapper في التفاصيل أيضاً
     final data = (response is Map && response.containsKey('data')) ? response['data'] : response;
     return ApartmentModel.fromJson(data);
   }
@@ -100,7 +96,7 @@ class ApartmentsRemoteDataSourceImpl implements ApartmentsRemoteDataSource {
       for (var file in params.newImages) {
         imageFiles.add(await MultipartFile.fromFile(file.path, filename: file.path.split('/').last));
       }
-      body['images[]'] = imageFiles; // Laravel expects array notation for files
+      body['images[]'] = imageFiles;
     }
 
     final response = await apiConsumer.post(EndPoints.apartments, body: body, isFormData: true);
@@ -110,7 +106,6 @@ class ApartmentsRemoteDataSourceImpl implements ApartmentsRemoteDataSource {
 
   @override
   Future<ApartmentModel> updateApartment(CreateApartmentParams params) async {
-     // ... (نفس منطق الإنشاء)
      throw UnimplementedError(); // اختصاراً
   }
 

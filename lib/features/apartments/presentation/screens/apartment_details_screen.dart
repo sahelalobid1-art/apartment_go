@@ -9,8 +9,6 @@ class ApartmentDetailsScreen extends StatelessWidget {
 
   const ApartmentDetailsScreen({super.key, required this.apartment});
 
-  // ننسخ دالة الأيقونات هنا أيضاً أو نستوردها من home_widgets إذا كانت عامة
-  // للأمان سأضعها هنا أيضاً
   IconData _getAmenityIcon(String? iconName) {
     if (iconName == null) return Icons.check_circle_outline;
     final String name = iconName.toLowerCase();
@@ -29,7 +27,6 @@ class ApartmentDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // استخدام الثيم للألوان
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final cardColor = Theme.of(context).cardColor;
     final textColor = Theme.of(context).textTheme.bodyLarge?.color;
@@ -74,7 +71,7 @@ class ApartmentDetailsScreen extends StatelessWidget {
             child: Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: cardColor, // لون البطاقة حسب الثيم
+                color: cardColor, 
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
               ),
               child: Column(
@@ -127,7 +124,6 @@ class ApartmentDetailsScreen extends StatelessWidget {
                                 maxLines: 1, 
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              // ترجمة كلمة Owner
                               Text(context.tr('owner') ?? "Owner", style: const TextStyle(color: Colors.grey, fontSize: 12)),
                             ],
                           ),
@@ -148,8 +144,6 @@ class ApartmentDetailsScreen extends StatelessWidget {
                   
                   const SizedBox(height: 20),
                   
-                  // Description
-                  // ترجمة كلمة Description
                   Text(context.tr('description') ?? "Description", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: textColor)),
                   const SizedBox(height: 10),
                   Text(
@@ -159,17 +153,13 @@ class ApartmentDetailsScreen extends StatelessWidget {
 
                   const SizedBox(height: 20),
 
-                  // Amenities
-                  // ترجمة كلمة Amenities
                   Text(context.tr('amenities') ?? "Amenities", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: textColor)),
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 10,
                     runSpacing: 10,
                     children: apartment.amenities.map((amenity) => Chip(
-                      // محاولة ترجمة اسم المرفق
                       label: Text(context.tr(amenity.name) ?? amenity.name),
-                      // استخدام الأيقونة بدلاً من الصورة
                       avatar: Icon(_getAmenityIcon(amenity.iconUrl), size: 18, color: AppColors.primary),
                       backgroundColor: isDark ? Colors.grey[800] : Colors.grey[100],
                       labelStyle: TextStyle(color: isDark ? Colors.white : Colors.black),
@@ -184,17 +174,15 @@ class ApartmentDetailsScreen extends StatelessWidget {
         ],
       ),
       
-      // Book Button
       bottomNavigationBar: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: cardColor, // دعم الوضع الداكن
+          color: cardColor, 
           boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, -5))],
         ),
         child: CustomButton(
           text: context.tr('book_now') ?? "Book Now",
           onPressed: () {
-              // Navigate to Booking Screen
           },
         ),
       ),

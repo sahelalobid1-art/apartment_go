@@ -11,8 +11,6 @@ class BannerModel extends BannerEntity {
   factory BannerModel.fromJson(Map<String, dynamic> json) {
     return BannerModel(
       id: json['id'],
-      // الباك أند الجديد يرسل 'image_url' كرابط كامل
-      // نضع احتياطاً للتعامل مع المفاتيح القديمة إذا لزم الأمر
       imageUrl: json['image_url'] ?? json['image'] ?? "",
       title: json['title'],
       actionUrl: json['action_url'],

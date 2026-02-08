@@ -11,12 +11,9 @@ class OwnerModel extends OwnerEntity {
   factory OwnerModel.fromJson(Map<String, dynamic> json) {
     return OwnerModel(
       id: json['id'],
-      // الباك أند يرسل full_name الآن (حسب UserResource)
-      // أو ندمجها يدوياً كاحتياط
       name: json['full_name'] ?? "${json['first_name']} ${json['last_name']}",
       phone: json['phone'],
       
-      // الرابط يأتي كاملاً من السيرفر (UserResource يعالجه)
       imageUrl: json['profile_image'], 
     );
   }

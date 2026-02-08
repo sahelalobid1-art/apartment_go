@@ -27,10 +27,8 @@ class ApartmentModel extends ApartmentEntity {
       title: json['title'] ?? "",
       description: json['description'] ?? "",
       
-      // تحويل الأرقام بأمان (حتى لو وصلت String أو Int)
       pricePerNight: double.tryParse(json['price_per_night'].toString()) ?? 0.0,
       
-      // دمج الموقع للعرض
       location: "${json['governorate'] ?? ''}, ${json['city'] ?? ''}",
       address: json['address'] ?? "",
       
@@ -39,12 +37,10 @@ class ApartmentModel extends ApartmentEntity {
       area: double.tryParse(json['area'].toString()) ?? 0.0,
       maxGuests: int.tryParse(json['max_guests'].toString()) ?? 0,
       
-      // === الصور: تأتي الآن قائمة روابط جاهزة من السيرفر ===
       images: json['images'] != null 
           ? List<String>.from(json['images']) 
           : [],
       
-      // === المرافق: تأتي قائمة كائنات جاهزة ===
       amenities: json['amenities'] != null
           ? List.from((json['amenities'] as List).map((e) => AmenityModel.fromJson(e)))
           : [],

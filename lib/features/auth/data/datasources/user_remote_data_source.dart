@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import '../../../../core/database/api/api_consumer.dart';
 import '../../../../core/database/api/end_points.dart';
 import '../../../../core/params/params.dart';
+import '../../../../core/database/api/token_storage.dart';
 import '../models/user_model.dart';
 
 abstract class UserRemoteDataSource {
@@ -23,8 +24,10 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
         ApiKeys.phone: params.phone,
       },
     );
-    // نفترض أن الرسالة موجودة في مفتاح message أو تعود مباشرة
-    return response[ApiKeys.errorMessage] ?? "OTP Sent Successfully";
+
+    return response[ApiKeys.errorMessage] ??
+        response['message'] ??
+        "OTP Sent Successfully";
   }
 
   @override
@@ -37,14 +40,25 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
         if (params.fcmToken != null) ApiKeys.fcmToken: params.fcmToken,
       },
     );
-    return UserModel.fromJson(response);
+
+    final token =
+        response['token'] ?? response['access_token'] ?? response['jwt'];
+
+    if (token != null) {
+      TokenStorage.saveToken(token);
+    }
+
+    final userJson =
+        response['data'] ?? response['user'] ?? response;
+
+    return UserModel.fromJson(userJson);
   }
 
   @override
   Future<UserModel> register(RegisterParams params) async {
     final response = await apiConsumer.post(
       EndPoints.register,
-      isFormData: true, // تفعيل رفع الملفات
+      isFormData: true,
       body: {
         ApiKeys.phone: params.phone,
         ApiKeys.userType: params.userType,
@@ -52,15 +66,13 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
         ApiKeys.firstName: params.firstName,
         ApiKeys.lastName: params.lastName,
         ApiKeys.birthDate: params.birthDate,
-        
-        // معالجة صورة البروفايل
+
         if (params.profileImage != null)
           ApiKeys.profileImage: await MultipartFile.fromFile(
             params.profileImage!.path,
             filename: params.profileImage!.path.split('/').last,
           ),
-          
-        // معالجة صورة الهوية
+
         if (params.idImage != null)
           ApiKeys.idImage: await MultipartFile.fromFile(
             params.idImage!.path,
@@ -68,6 +80,17 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
           ),
       },
     );
-    return UserModel.fromJson(response);
+
+    final token =
+        response['token'] ?? response['access_token'] ?? response['jwt'];
+
+    if (token != null) {
+      TokenStorage.saveToken(token);
+    }
+
+    final userJson =
+        response['data'] ?? response['user'] ?? response;
+
+    return UserModel.fromJson(userJson);
   }
 }

@@ -10,7 +10,6 @@ class AmenityModel extends AmenityEntity {
   factory AmenityModel.fromJson(Map<String, dynamic> json) {
     String? iconPath = json['icon'] ?? json['image'];
     
-    // تصحيح الرابط
     if (iconPath != null && !iconPath.startsWith('http')) {
       String baseUrl = "http://10.0.2.2:8000";
       if (iconPath.startsWith('/')) {
